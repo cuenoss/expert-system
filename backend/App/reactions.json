@@ -1,0 +1,219 @@
+{
+  "facts": {
+    "acid": ["HCl", "HNO3", "vinegar", "H3PO4"],
+    "base": ["NaOH", "KOH", "CaOH2", "NH4OH", "MgOH2"],
+    "reactive_metal": ["Fe", "Cu", "Al", "Zn", "Na"],
+    "bleach": ["NaClO", "CaClO2"],
+    "ammonia": ["NH3", "NH4OH"],
+    "carbonate": ["Na2CO3", "NaHCO3", "CaCO3", "K2CO3"],
+    "flammable_liquid": ["Ethanol", "Acetone", "Benzene", "Gasoline"],
+    "nitrate": ["NaNO3", "KNO3", "NH4NO3", "CaNO32"]
+    
+  },
+
+  "rules": [
+    {
+      "id": "R1",
+      "if": ["acid", "base", "state:liquid", "duration:short"],
+      "then": { "result": "neutralization" }
+    },
+
+    {
+      "id": "R2",
+      "if": ["acid", "bleach", "state:liquid", "duration:short"],
+      "then": { "result": "chlorine_gas" }
+    },
+
+    {
+      "id": "R3",
+      "if": ["ammonia", "bleach", "state:liquid", "humidity:high"],
+      "then": { "result": "toxic_gases" }
+    },
+
+    {
+      "id": "R4",
+      "if": ["acid", "carbonate", "state:liquid"],
+      "then": { "result": "co2_gas" }
+    },
+
+    {
+      "id": "R5",
+      "if": ["flammable_liquid", "heat:true", "state:liquid"],
+      "then": { "result": "vaporization" }
+    },
+
+    {
+      "id": "R6",
+      "if": ["acid", "reactive_metal", "state:liquid", "duration:short"],
+      "then": { "result": "hydrogen_gas" }
+    },
+
+    {
+      "id": "R7",
+      "if": ["nitrate", "heat:true", "pressure:high"],
+      "then": { "result": "oxygen" }
+    },
+
+    {
+      "id": "R8",
+      "if": ["result:neutralization", "duration:short", "container:sealed"],
+      "then": {
+        "danger": "heat_release",
+        "precautions": ["gloves", "safety_goggles"]
+      }
+    },
+
+    {
+      "id": "R9",
+      "if": ["result:chlorine_gas", "container:sealed", "humidity:high"],
+      "then": {
+        "danger": "deadly_if_inhaled",
+        "precautions": ["gas_mask", "evacuation"]
+      }
+    },
+
+    {
+      "id": "R10",
+      "if": ["result:toxic_gases", "container:sealed", "humidity:high"],
+      "then": {
+        "danger": "lung_damage",
+        "precautions": ["gas_mask", "ventilation"]
+      }
+    },
+
+    {
+      "id": "R11",
+      "if": ["result:co2_gas", "container:sealed"],
+      "then": {
+        "danger": "pressure_buildup",
+        "precautions": ["goggles", "pressure_relief"]
+      }
+    },
+
+    {
+      "id": "R12",
+      "if": ["result:vaporization", "heat:true", "container:sealed"],
+      "then": {
+        "danger": "fire_explosion",
+        "precautions": ["no_open_flames", "fire_resistant_gloves"]
+      }
+    },
+
+    {
+      "id": "R13",
+      "if": ["result:hydrogen_gas", "pressure:high"],
+      "then": {
+        "danger": "highly_flammable",
+        "precautions": ["ventilation", "anti_static"]
+      }
+    },
+
+    {
+      "id": "R14",
+      "if": ["result:oxygen", "pressure:high"],
+      "then": {
+        "danger": "fire_risk",
+        "precautions": ["no_open_flames"]
+      }
+    },
+
+    {
+      "id": "R15",
+      "if": ["danger:heat_release"],
+      "then": {
+        "recommendation": "Perform the reaction slowly and add acid to base."
+      }
+    },
+    {
+      "id": "R16",
+      "if": ["danger:heat_release"],
+      "then": {
+        "recommendation": "Use heat-resistant containers and proper ventilation."
+      }
+    },
+    {
+      "id": "R17",
+      "if": ["danger:deadly_if_inhaled"],
+      "then": {
+        "recommendation": "Immediately evacuate the area."
+      }
+    },
+    {
+      "id": "R18",
+      "if": ["danger:deadly_if_inhaled"],
+      "then": {
+        "recommendation": "Never mix acids with bleach."
+      }
+    },
+    {
+      "id": "R19",
+      "if": ["danger:lung_damage"],
+      "then": {
+        "recommendation": "Use a certified gas mask."
+      }
+    },
+    {
+      "id": "R20",
+      "if": ["danger:lung_damage"],
+      "then": {
+        "recommendation": "Avoid confined or closed spaces."
+      }
+    },
+    {
+      "id": "R21",
+      "if": ["danger:pressure_buildup"],
+      "then": {
+        "recommendation": "Never seal the reaction container."
+      }
+    },
+    {
+      "id": "R22",
+      "if": ["danger:pressure_buildup"],
+      "then": {
+        "recommendation": "Use pressure-resistant glassware."
+      }
+    },
+    {
+      "id": "R23",
+      "if": ["danger:fire_explosion"],
+      "then": {
+        "recommendation": "Keep all ignition sources away."
+      }
+    },
+    {
+      "id": "R24",
+      "if": ["danger:fire_explosion"],
+      "then": {
+        "recommendation": "Store flammable liquids in approved containers."
+      }
+    },
+    {
+      "id": "R25",
+      "if": ["danger:highly_flammable"],
+      "then": {
+        "recommendation": "Ensure continuous ventilation."
+      }
+    },
+    {
+      "id": "R26",
+      "if": ["danger:highly_flammable"],
+      "then": {
+        "recommendation": "Avoid sparks and static electricity."
+      }
+    },
+    {
+      "id": "R27",
+      "if": ["danger:fire_risk"],
+      "then": {
+        "recommendation": "Remove combustible materials from the area."
+      }
+    },
+    {
+      "id": "R28",
+      "if": ["danger:fire_risk"],
+      "then": {
+        "recommendation": "Wear fire-resistant lab clothing."
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "expert-system",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm --prefix frontend/ui run dev",
+    "dev:ui": "npm --prefix frontend/ui run dev",
+    "install:ui": "npm --prefix frontend/ui install"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18"
+  }
+}

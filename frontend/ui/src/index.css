@@ -1,0 +1,23 @@
+
+/* App-specific base styles. Tailwind directives are in src/tailwind.css. */
+
+@layer base {
+	html, body, #root {
+		height: 100%;
+	}
+
+	body {
+		margin: 0;
+		font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		background-color: transparent;
+		color: inherit;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
